@@ -16,7 +16,7 @@ function renderFormattedText(text: string) {
     }
     if (part.startsWith("`") && part.endsWith("`")) {
       return (
-        <code key={i} className="px-1.5 py-0.5 rounded bg-muted/70 font-mono text-xs text-cyan-300">
+        <code key={i} className="px-1.5 py-0.5 rounded bg-muted/70 font-mono text-xs text-[#2E75B6] dark:text-cyan-300">
           {part.slice(1, -1)}
         </code>
       );
@@ -197,7 +197,7 @@ export function Blog() {
                 {selectedPost.summary}
               </p>
 
-              <div className="prose prose-invert max-w-none text-sm sm:text-base leading-relaxed text-foreground/90 space-y-4">
+              <div className="prose dark:prose-invert max-w-none text-sm sm:text-base leading-relaxed text-foreground/90 space-y-4">
                 {selectedPost.content.split("\n\n").map((block, idx) => {
                   const trimmed = block.trim();
                   if (!trimmed) return null;
@@ -208,7 +208,7 @@ export function Blog() {
 
                   if (trimmed.startsWith("### ")) {
                     return (
-                      <h4 key={idx} className="text-lg font-bold text-cyan-300 mt-6 mb-2">
+                      <h4 key={idx} className="text-lg font-bold text-[#2E75B6] dark:text-cyan-300 mt-6 mb-2">
                         {renderFormattedText(trimmed.replace("### ", ""))}
                       </h4>
                     );
@@ -219,7 +219,7 @@ export function Blog() {
                     return (
                       <pre
                         key={idx}
-                        className="p-4 rounded-xl bg-muted/50 border border-border font-mono text-xs overflow-x-auto text-cyan-300 my-4"
+                        className="p-4 rounded-xl bg-muted/50 border border-border font-mono text-xs overflow-x-auto text-foreground dark:text-cyan-300 my-4"
                       >
                         <code>{cleanCode}</code>
                       </pre>

@@ -6,13 +6,6 @@ import ScrollReveal from "./ScrollReveal";
 
 const P = ["#0B3A5E", "#1B6BA8", "#27A2E0", "#00D4FF"];
 
-const SCOPED_THEME = {
-  "--color-background": "#111827",
-  "--color-foreground": "#F0F4FF",
-  "--color-border": "#1E3A5F",
-  "--color-muted-foreground": "#8892A4",
-};
-
 export function GithubActivity() {
   const { data } = useGithubContributions();
   const [fontsReady, setFontsReady] = useState(false);
@@ -67,7 +60,6 @@ export function GithubActivity() {
       id="github"
       aria-labelledby="github-heading"
       className="relative pt-10 md:pt-12 pb-10 md:pb-12 overflow-hidden"
-      style={SCOPED_THEME}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Reuse existing scroll-reveal pattern for heading only */}
@@ -90,7 +82,7 @@ export function GithubActivity() {
                 href="https://github.com/Shahrukhxkhan"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#1E3A5F] text-sm font-medium text-[#F0F4FF] hover:border-[#00D4FF] hover:text-[#00D4FF] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border text-sm font-medium text-foreground hover:border-[#00D4FF] hover:text-[#00D4FF] transition-colors"
               >
                 <span>View profile</span>
                 <span>↗</span>

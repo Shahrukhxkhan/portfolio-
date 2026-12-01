@@ -49,7 +49,6 @@ export function Experience() {
       content:
         "Python Programming Intern at Cosmicode Technologies — four months of hands-on Python development.",
     },
-    // TODO: confirm dates
     {
       id: "pmnh",
       order: 4,
@@ -58,7 +57,6 @@ export function Experience() {
       content:
         "Commissioned QR-based museum guide app with a live admin dashboard for the Pakistan Museum of Natural History.",
     },
-    // TODO: confirm dates
     {
       id: "skillloom",
       order: 5,
@@ -75,7 +73,6 @@ export function Experience() {
       content:
         "AI/ML & DevOps Intern at Pakistan Ordnance Factories — applying AI and DevOps practices in an enterprise environment.",
     },
-    // TODO: confirm dates
     {
       id: "varolline",
       order: 7,

@@ -1,9 +1,10 @@
-const CACHE_NAME = 'msk-portfolio-v1';
+const CACHE_NAME = 'msk-portfolio-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/favicon.svg',
+  '/apple-touch-icon.png',
   '/og-image.png',
   '/robots.txt',
   '/sitemap.xml'
@@ -42,7 +43,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
   // Bypass cross-origin tracking or non-GET requests
-  if (event.request.method !== 'GET' || !url.origin.includes(self.location.origin)) {
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) {
     return;
   }
 

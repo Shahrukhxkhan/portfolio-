@@ -104,7 +104,7 @@ export function Projects() {
               <h2 id="projects-heading" className="section-heading">
                 Key Projects
               </h2>
-              <p className="text-muted-foreground text-[#00D4FF] text-sm">
+              <p className="text-muted-foreground text-sm">
                 Click any project card for technical architecture, impact & full feature breakdowns
               </p>
             </div>

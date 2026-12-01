@@ -34,6 +34,10 @@ export function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+      toast.error("Contact form is not configured. Please email shahrukh032003@gmail.com directly.");
+      return;
+    }
     setIsSubmitting(true);
 
     try {
