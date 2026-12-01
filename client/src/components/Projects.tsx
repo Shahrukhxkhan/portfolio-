@@ -1,7 +1,10 @@
 import { useState } from "react";
 import ReactGA from 'react-ga4';
+import { motion } from "framer-motion";
 import { projects, Project } from "@/data/projects";
 import { Github, Info, Layers, Zap, Folder } from "lucide-react";
+import Tilt from "react-parallax-tilt";
+import ScrollReveal, { StaggerContainer, StaggerItem } from './ScrollReveal';
 import { ProjectModal } from "./ProjectModal";
 
 const getFeaturedLabel = (id: string, title: string) => {
@@ -95,44 +98,50 @@ export function Projects() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
-            <h2 id="projects-heading" className="section-heading">
-              Key Projects
-            </h2>
-            <p className="text-muted-foreground text-sm">
-              Click any project card for architecture, impact &amp; full breakdowns
-            </p>
-          </div>
+        <ScrollReveal direction="up">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+              <h2 id="projects-heading" className="section-heading">
+                Key Projects
+              </h2>
+              <p className="text-muted-foreground text-[#00D4FF] text-sm">
+                Click any project card for technical architecture, impact & full feature breakdowns
+              </p>
+            </div>
 
-          {/* Category Filter Tabs */}
-          <div className="flex flex-wrap gap-2 bg-card p-1.5 rounded-xl border border-border">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors duration-200 ${
-                  activeCategory === cat
-                    ? "bg-accent text-accent-foreground font-semibold"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {/* Category Filter Tabs */}
+            <div className="flex flex-wrap gap-2 bg-card p-1.5 rounded-xl border border-border">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-300 ${
+                    activeCategory === cat
+                      ? "bg-[#2E75B6] text-white shadow-md shadow-blue-500/20 font-semibold"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Featured Projects */}
         {featuredProjects.length > 0 && (
           <div className="space-y-16 mb-20">
             {featuredProjects.map((project, index) => (
-              <article
+              <ScrollReveal
                 key={project.id}
-                className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
-                  index % 2 === 1 ? "lg:grid-cols-2 lg:[&>*:first-child]:order-2" : ""
-                }`}
+                direction={index % 2 === 0 ? "left" : "right"}
+                delay={0.1}
               >
+                <article
+                  className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
+                    index % 2 === 1 ? "lg:grid-cols-2 lg:[&>*:first-child]:order-2" : ""
+                  }`}
+                >
                   {/* Project Content */}
                   <div className="space-y-6">
                     <div>
@@ -187,7 +196,7 @@ export function Projects() {
                     <div className="flex flex-wrap gap-4 pt-4">
                       <button
                         onClick={() => handleOpenModal(project)}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-accent text-accent-foreground font-semibold hover:bg-accent/90 transition-colors duration-200"
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-gradient-to-r from-[#2E75B6] to-[#00D4FF] text-white font-semibold hover:shadow-lg hover:shadow-cyan-500/30 transition-all duration-300 transform hover:scale-105"
                       >
                         <Layers size={18} />
                         View Architecture & Details
@@ -200,7 +209,7 @@ export function Projects() {
                           rel="noopener noreferrer"
                           aria-label={`View ${project.title} on GitHub`}
                           onClick={() => ReactGA.event({ category: 'Projects', action: 'GitHub Click', label: getFeaturedLabel(project.id, project.title) })}
-                          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-card border border-border text-foreground hover:border-foreground/30 transition-colors duration-200"
+                          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-card border border-border text-[#00D4FF] hover:border-[#00D4FF] hover:shadow-lg hover:shadow-cyan-500/20 transition-all duration-300"
                         >
                           <Github size={18} />
                           GitHub
@@ -331,6 +340,7 @@ export function Projects() {
                     )}
                   </div>
                 </article>
+              </ScrollReveal>
             ))}
           </div>
         )}
@@ -338,83 +348,93 @@ export function Projects() {
         {/* Other Projects Grid */}
         {otherProjects.length > 0 && (
           <div className="pt-12 border-t border-border">
-            <h3 className="text-2xl font-bold text-foreground mb-8">Additional Projects</h3>
+            <ScrollReveal direction="up">
+              <h3 className="text-2xl font-bold text-foreground mb-8">Additional Projects</h3>
+            </ScrollReveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.1} delayChildren={0.15}>
               {otherProjects.map((project) => (
-                <article
-                  key={project.id}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`View details for ${project.title}`}
-                  onClick={() => handleOpenModal(project)}
-                  onKeyDown={(e) => {
-                    if ((e.target as HTMLElement).closest("a, button")) return;
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      handleOpenModal(project);
-                    }
-                  }}
-                  className="h-full p-6 rounded-xl bg-card border border-border hover:border-foreground/30 transition-colors duration-200 flex flex-col justify-between cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]"
-                >
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap gap-2">
-                      {project.badges.map((badge) => (
-                        <span
-                          key={badge}
-                          className="px-2 py-1 rounded text-xs font-medium bg-background border border-border text-muted-foreground"
-                        >
-                          {badge}
-                        </span>
-                      ))}
-                    </div>
-                    <h4 className="text-lg font-bold text-foreground group-hover:text-[#00D4FF] transition-colors">
-                      {project.title}
-                    </h4>
-                    <p className="text-sm text-muted-foreground line-clamp-3">
-                      {project.description}
-                    </p>
-                  </div>
+                <StaggerItem key={project.id} direction="scale">
+                  <Tilt
+                    className="h-full"
+                    tiltMaxAngleX={8}
+                    tiltMaxAngleY={8}
+                    scale={1.03}
+                  >
+                    <article
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`View details for ${project.title}`}
+                      onClick={() => handleOpenModal(project)}
+                      onKeyDown={(e) => {
+                        if ((e.target as HTMLElement).closest("a, button")) return;
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          handleOpenModal(project);
+                        }
+                      }}
+                      className="h-full p-6 rounded-xl bg-card border border-border hover:border-[#00D4FF] transition-all duration-300 flex flex-col justify-between cursor-pointer group shadow-sm hover:shadow-lg hover:shadow-cyan-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]"
+                    >
+                      <div className="space-y-4">
+                        <div className="flex flex-wrap gap-2">
+                          {project.badges.map((badge) => (
+                            <span
+                              key={badge}
+                              className="px-2 py-1 rounded text-xs font-medium bg-background border border-border text-[#00D4FF]"
+                            >
+                              {badge}
+                            </span>
+                          ))}
+                        </div>
+                        <h4 className="text-lg font-bold text-foreground group-hover:text-[#00D4FF] transition-colors">
+                          {project.title}
+                        </h4>
+                        <p className="text-sm text-muted-foreground line-clamp-3">
+                          {project.description}
+                        </p>
+                      </div>
 
-                  <div className="pt-6 space-y-4">
-                    <div className="flex flex-wrap gap-1.5 pt-4 border-t border-border">
-                      {project.techStack.slice(0, 4).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-1 rounded text-xs font-mono bg-background border border-border text-muted-foreground"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                      <div className="pt-6 space-y-4">
+                        <div className="flex flex-wrap gap-1.5 pt-4 border-t border-border">
+                          {project.techStack.slice(0, 4).map((tech) => (
+                            <span
+                              key={tech}
+                              className="px-2 py-1 rounded text-xs font-mono bg-background border border-border text-[#00D4FF]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
 
-                    <div className="flex items-center justify-between text-xs font-semibold text-foreground group-hover:text-[#00D4FF] transition-colors">
-                      <span className="flex items-center gap-1 group-hover:underline">
-                        <Info size={14} /> View Details
-                      </span>
-                      {project.github && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            ReactGA.event({
-                              category: 'Projects',
-                              action: 'GitHub Click',
-                              label: project.title,
-                            });
-                          }}
-                          className="text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors z-20"
-                        >
-                          <Github size={14} /> GitHub
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </article>
+                        <div className="flex items-center justify-between text-xs font-semibold text-[#00D4FF]">
+                          <span className="flex items-center gap-1 group-hover:underline">
+                            <Info size={14} /> View Details
+                          </span>
+                          {project.github && (
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                ReactGA.event({
+                                  category: 'Projects',
+                                  action: 'GitHub Click',
+                                  label: project.title,
+                                });
+                              }}
+                              className="text-muted-foreground hover:text-[#00D4FF] flex items-center gap-1 transition-colors z-20"
+                            >
+                              <Github size={14} /> GitHub
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  </Tilt>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </div>
         )}
       </div>

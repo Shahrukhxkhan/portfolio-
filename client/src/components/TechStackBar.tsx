@@ -54,13 +54,13 @@ export const TechStackBar: FC<TechStackBarProps> = ({ variant }) => {
 
   const themeStyles: CSSProperties & Record<string, string> = isLight
     ? {
-        "--strip-bg": "#F8FAFC",
-        "--strip-border": "rgba(15, 23, 42, 0.08)",
-        "--tick-color": "rgba(15, 23, 42, 0.08)",
-        "--icon-color": "#64748B",
-        "--icon-hover": "#0F172A",
-        "--icon-drop-shadow": "none",
-        "--label-color": "#0F172A",
+        "--strip-bg": "#F9F8F6",
+        "--strip-border": "rgba(0, 0, 0, 0.08)",
+        "--tick-color": "rgba(0, 0, 0, 0.08)",
+        "--icon-color": "#6B6A66",
+        "--icon-hover": "#111111",
+        "--icon-drop-shadow": "0 0 8px rgba(0, 0, 0, 0.25)",
+        "--label-color": "#111111",
       }
     : {
         "--strip-bg": "rgba(10, 15, 30, 0.6)",

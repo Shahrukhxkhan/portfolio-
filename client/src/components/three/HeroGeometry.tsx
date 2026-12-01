@@ -3,11 +3,10 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import * as THREE from "three";
 import { usePerformanceMode } from "@/hooks/usePerformanceMode";
-import { useTheme } from "@/contexts/ThemeContext";
 
 // ─── Floating Node Particles Cloud ───────────────────────────────────────────
 
-function ParticleCloud({ isLight }: { isLight: boolean }) {
+function ParticleCloud() {
   const pointsRef = useRef<THREE.Points>(null);
 
   const [positions, colors] = useMemo(() => {
@@ -15,8 +14,8 @@ function ParticleCloud({ isLight }: { isLight: boolean }) {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
 
-    const color1 = new THREE.Color(isLight ? "#0284C7" : "#00D4FF");
-    const color2 = new THREE.Color(isLight ? "#1E293B" : "#2E75B6");
+    const color1 = new THREE.Color("#00D4FF");
+    const color2 = new THREE.Color("#2E75B6");
 
     for (let i = 0; i < count; i++) {
       const radius = 1.5 + Math.random() * 1.3;
@@ -33,7 +32,7 @@ function ParticleCloud({ isLight }: { isLight: boolean }) {
       col[i * 3 + 2] = mixedColor.b;
     }
     return [pos, col];
-  }, [isLight]);
+  }, []);
 
   useFrame((_, delta) => {
     if (pointsRef.current) {
@@ -58,8 +57,8 @@ function ParticleCloud({ isLight }: { isLight: boolean }) {
         size={0.06}
         vertexColors
         transparent
-        opacity={isLight ? 0.65 : 0.85}
-        blending={isLight ? THREE.NormalBlending : THREE.AdditiveBlending}
+        opacity={0.85}
+        blending={THREE.AdditiveBlending}
       />
     </points>
   );
@@ -67,7 +66,7 @@ function ParticleCloud({ isLight }: { isLight: boolean }) {
 
 // ─── Multi-Layer Futuristic Geometry Core ──────────────────────────────────────
 
-function FuturisticCore({ isLight }: { isLight: boolean }) {
+function FuturisticCore() {
   const outerWireRef = useRef<THREE.Mesh>(null);
   const innerSolidRef = useRef<THREE.Mesh>(null);
   const ringRef1 = useRef<THREE.Mesh>(null);
@@ -178,34 +177,34 @@ function FuturisticCore({ isLight }: { isLight: boolean }) {
       <mesh ref={innerSolidRef} geometry={innerGeo}>
         <meshStandardMaterial
           ref={innerMatRef}
-          color={isLight ? "#0284C7" : "#00D4FF"}
-          emissive={isLight ? "#0369A1" : "#2E75B6"}
-          emissiveIntensity={isLight ? 0.25 : 0.8}
-          roughness={0.25}
-          metalness={isLight ? 0.55 : 0.8}
+          color="#00D4FF"
+          emissive="#2E75B6"
+          emissiveIntensity={0.8}
+          roughness={0.2}
+          metalness={0.8}
           transparent
-          opacity={isLight ? 0.9 : 0.85}
+          opacity={0.85}
         />
       </mesh>
 
-      {/* Outer Wireframe Structure */}
+      {/* Outer Cyan Wireframe Structure */}
       <mesh ref={outerWireRef} geometry={outerGeo}>
         <meshBasicMaterial
-          color={isLight ? "#0F172A" : "#00D4FF"}
+          color="#00D4FF"
           wireframe
           transparent
-          opacity={isLight ? 0.45 : 0.75}
+          opacity={0.75}
         />
       </mesh>
 
       {/* Orbiting Gyro Ring 1 */}
       <mesh ref={ringRef1} geometry={ringGeo1}>
-        <meshBasicMaterial color={isLight ? "#0284C7" : "#00D4FF"} transparent opacity={isLight ? 0.5 : 0.6} />
+        <meshBasicMaterial color="#00D4FF" transparent opacity={0.6} />
       </mesh>
 
       {/* Orbiting Gyro Ring 2 */}
       <mesh ref={ringRef2} geometry={ringGeo2}>
-        <meshBasicMaterial color={isLight ? "#475569" : "#2E75B6"} transparent opacity={isLight ? 0.35 : 0.45} />
+        <meshBasicMaterial color="#2E75B6" transparent opacity={0.45} />
       </mesh>
     </group>
   );
@@ -217,8 +216,6 @@ export function HeroGeometry() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(true);
   const { reducedMotion, isLowPowerOrMobile } = usePerformanceMode();
-  const { theme } = useTheme();
-  const isLight = theme === "light";
 
   useEffect(() => {
     const el = containerRef.current;
@@ -269,19 +266,19 @@ export function HeroGeometry() {
           style={{ background: "transparent" }}
         >
           {/* Dynamic Lighting */}
-          <ambientLight intensity={isLight ? 0.9 : 0.6} />
-          <pointLight position={[10, 10, 10]} intensity={isLight ? 1.4 : 2.0} color={isLight ? "#0284C7" : "#00D4FF"} />
-          <pointLight position={[-10, -10, -5]} intensity={1.4} color={isLight ? "#1E293B" : "#2E75B6"} />
+          <ambientLight intensity={0.6} />
+          <pointLight position={[10, 10, 10]} intensity={2.0} color="#00D4FF" />
+          <pointLight position={[-10, -10, -5]} intensity={1.4} color="#2E75B6" />
           <directionalLight position={[0, 5, 5]} intensity={0.8} color="#FFFFFF" />
 
           {/* Floating Particles Cloud */}
-          <ParticleCloud isLight={isLight} />
+          <ParticleCloud />
 
           {/* 3D Cybernetic Core */}
-          <FuturisticCore isLight={isLight} />
+          <FuturisticCore />
 
-          {/* Post-processing Bloom Glow with transparent clear (dark mode & high power only) */}
-          {!isLowPowerOrMobile && !isLight && (
+          {/* Post-processing Bloom Glow with transparent clear (only when high power) */}
+          {!isLowPowerOrMobile && (
             <EffectComposer enableNormalPass={false} multisampling={0}>
               <Bloom
                 intensity={1.2}

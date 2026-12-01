@@ -1,8 +1,12 @@
 import ReactGA from 'react-ga4';
-import { useState } from "react";
+import { motion } from "framer-motion";
+import { useState, Suspense, lazy } from "react";
 import { Mail, MapPin, Github, Linkedin, Send, Check } from "lucide-react";
 import { toast } from "sonner";
 import emailjs from "@emailjs/browser";
+import ScrollReveal from './ScrollReveal';
+
+const ContactCanvas = lazy(() => import('./three/ContactCanvas'));
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID as string;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
@@ -30,10 +34,6 @@ export function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-      toast.error("Contact form is not configured. Please email shahrukh032003@gmail.com directly.");
-      return;
-    }
     setIsSubmitting(true);
 
     try {
@@ -85,83 +85,101 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative pt-10 md:pt-12 pb-20 md:pb-28 z-0"
+      className="relative pt-10 md:pt-12 pb-20 md:pb-28 overflow-hidden z-0"
     >
+      {/* Ambient CSS Radial Glows */}
+      <div className="absolute top-1/4 -left-20 w-[30rem] h-[30rem] rounded-full bg-cyan-500/25 blur-[140px] pointer-events-none z-0" />
+      <div className="absolute bottom-10 -right-20 w-[36rem] h-[36rem] rounded-full bg-sky-400/25 blur-[150px] pointer-events-none z-0" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[40rem] rounded-full bg-cyan-400/20 blur-[140px] pointer-events-none z-0" />
+
+      {/* SparseParticleMesh 3D Ambient Canvas */}
+      <Suspense fallback={null}>
+        <ContactCanvas />
+      </Suspense>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Heading */}
-        <h2 id="contact-heading" className="section-heading">
-          Get In Touch
-        </h2>
+        <ScrollReveal direction="up" delay={0}>
+          <h2 id="contact-heading" className="section-heading">
+            Get In Touch
+          </h2>
+        </ScrollReveal>
 
-        <p className="section-subheading">
-          Open to internships, collaborations, and full-time software engineering roles.
-        </p>
+        <ScrollReveal direction="up" delay={0.15}>
+          <p className="section-subheading">
+            I'm open to internships, collaborations, and full-time opportunities.
+            Let's build something impactful together.
+          </p>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Information */}
-          <div className="space-y-8">
-            {/* Email */}
-            <div
-              className="flex gap-4 cursor-pointer group"
-              onClick={() => copyToClipboard("shahrukh032003@gmail.com")}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => e.key === "Enter" && copyToClipboard("shahrukh032003@gmail.com")}
-              aria-label="Copy email address shahrukh032003@gmail.com to clipboard"
-            >
-              <div className="w-11 h-11 rounded-lg bg-card border border-border flex items-center justify-center flex-shrink-0 text-foreground group-hover:border-foreground/30 transition-colors">
-                <Mail size={18} />
+          <ScrollReveal direction="left" delay={0.2}>
+            <div className="space-y-8">
+              {/* Email */}
+              <div
+                className="flex gap-4 cursor-pointer group"
+                onClick={() => copyToClipboard("shahrukh032003@gmail.com")}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => e.key === "Enter" && copyToClipboard("shahrukh032003@gmail.com")}
+                aria-label="Copy email address shahrukh032003@gmail.com to clipboard"
+              >
+                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[#2E75B6] to-[#00D4FF] flex items-center justify-center flex-shrink-0 group-hover:shadow-lg group-hover:shadow-cyan-500/30 transition-all duration-300">
+                  <Mail size={20} className="text-white" />
+                </div>
+                <div>
+                  <p className="text-muted-foreground text-sm mb-1">Email</p>
+                  <p className="text-foreground font-medium group-hover:text-[#00D4FF] transition-colors">
+                    shahrukh032003@gmail.com
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-muted-foreground text-sm mb-1">Email</p>
-                <p className="text-foreground font-medium group-hover:text-[#00D4FF] transition-colors">
-                  shahrukh032003@gmail.com
-                </p>
-              </div>
-            </div>
 
-            {/* Location */}
-            <div className="flex gap-4">
-              <div className="w-11 h-11 rounded-lg bg-card border border-border flex items-center justify-center flex-shrink-0 text-foreground">
-                <MapPin size={18} />
+              {/* Location */}
+              <div className="flex gap-4">
+                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[#2E75B6] to-[#00D4FF] flex items-center justify-center flex-shrink-0">
+                  <MapPin size={20} className="text-white" />
+                </div>
+                <div>
+                  <p className="text-muted-foreground text-sm mb-1">Location</p>
+                  <p className="text-foreground font-medium">Wah Cantt, Pakistan</p>
+                </div>
               </div>
-              <div>
-                <p className="text-muted-foreground text-sm mb-1">Location</p>
-                <p className="text-foreground font-medium">Wah Cantt, Pakistan</p>
-              </div>
-            </div>
 
-            {/* Social Links */}
-            <div className="pt-8 border-t border-border">
-              <p className="text-muted-foreground text-sm mb-4">Connect</p>
-              <div className="flex gap-3">
-                <a
-                  href="https://github.com/Shahrukhxkhan"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Muhammad Shahrukh Khan on GitHub"
-                  className="w-11 h-11 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors duration-200"
-                >
-                  <Github size={18} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/shahrukhxkhan/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Muhammad Shahrukh Khan on LinkedIn"
-                  className="w-11 h-11 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors duration-200"
-                >
-                  <Linkedin size={18} />
-                </a>
+              {/* Social Links */}
+              <div className="pt-8 border-t border-border">
+                <p className="text-muted-foreground text-sm mb-4">Connect with me</p>
+                <div className="flex gap-4">
+                  <a
+                    href="https://github.com/Shahrukhxkhan"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Muhammad Shahrukh Khan on GitHub"
+                    className="w-12 h-12 rounded-lg bg-card border border-border flex items-center justify-center text-[#00D4FF] hover:border-[#00D4FF] hover:shadow-lg hover:shadow-cyan-500/30 transition-all duration-300"
+                  >
+                    <Github size={20} />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/shahrukhxkhan/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Muhammad Shahrukh Khan on LinkedIn"
+                    className="w-12 h-12 rounded-lg bg-card border border-border flex items-center justify-center text-[#00D4FF] hover:border-[#00D4FF] hover:shadow-lg hover:shadow-cyan-500/30 transition-all duration-300"
+                  >
+                    <Linkedin size={20} />
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Contact Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-6"
-          >
+          <ScrollReveal direction="right" delay={0.2}>
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-6"
+            >
               {/* Name */}
               <div>
                 <label htmlFor="contact-name" className="block text-foreground text-sm font-medium mb-2">
@@ -231,10 +249,12 @@ export function Contact() {
               </div>
 
               {/* Submit Button */}
-              <button
+              <motion.button
                 type="submit"
                 disabled={isSubmitting || isSuccess}
-                className="w-full px-6 py-3 rounded-lg bg-accent text-accent-foreground font-semibold hover:bg-accent/90 transition-colors duration-200 disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full px-6 py-3 rounded-lg bg-gradient-to-r from-[#2E75B6] to-[#00D4FF] text-white font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300 disabled:opacity-50 flex items-center justify-center gap-2"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
                 {isSuccess ? (
                   <>
@@ -243,7 +263,7 @@ export function Contact() {
                   </>
                 ) : isSubmitting ? (
                   <>
-                    <div className="w-5 h-5 border-2 border-accent-foreground border-t-transparent rounded-full animate-spin" />
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                     Sending...
                   </>
                 ) : (
@@ -252,8 +272,9 @@ export function Contact() {
                     Send Message
                   </>
                 )}
-              </button>
+              </motion.button>
             </form>
+          </ScrollReveal>
         </div>
       </div>
     </section>

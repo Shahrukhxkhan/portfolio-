@@ -397,7 +397,10 @@ export default function Timeline({
     }
     return (
       <div
-        className="h-full w-full flex flex-col justify-between p-6 sm:p-8 rounded-[1vw] max-[600px]:rounded-[5vw] border border-border dark:border-[#1E3A5F] bg-gradient-to-br from-slate-50 to-slate-100 dark:from-[#111827] dark:to-[#0A0F1E] relative overflow-hidden"
+        className="h-full w-full flex flex-col justify-between p-6 sm:p-8 rounded-[1vw] max-[600px]:rounded-[5vw] border border-[#1E3A5F] relative overflow-hidden"
+        style={{
+          background: "linear-gradient(145deg, #111827, #0A0F1E)",
+        }}
       >
         <div
           className="absolute inset-0 pointer-events-none"

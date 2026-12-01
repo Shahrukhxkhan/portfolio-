@@ -49,6 +49,7 @@ export function Experience() {
       content:
         "Python Programming Intern at Cosmicode Technologies — four months of hands-on Python development.",
     },
+    // TODO: confirm dates
     {
       id: "pmnh",
       order: 4,
@@ -57,6 +58,7 @@ export function Experience() {
       content:
         "Commissioned QR-based museum guide app with a live admin dashboard for the Pakistan Museum of Natural History.",
     },
+    // TODO: confirm dates
     {
       id: "skillloom",
       order: 5,
@@ -73,6 +75,7 @@ export function Experience() {
       content:
         "AI/ML & DevOps Intern at Pakistan Ordnance Factories — applying AI and DevOps practices in an enterprise environment.",
     },
+    // TODO: confirm dates
     {
       id: "varolline",
       order: 7,
@@ -108,10 +111,10 @@ export function Experience() {
         periodLabel="2025 — Present"
       />
 
-      {/* 3) Lead-out */}
+      {/* 3) Lead-out Quote */}
       <div className="flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-4 pb-6 text-center">
-        <p className="text-sm font-mono text-muted-foreground">
-          2025 — Present
+        <p className="text-sm sm:text-base font-body text-muted-foreground max-w-xl italic leading-relaxed">
+          "From first internship to defense-sector AI — building systems that matter."
         </p>
       </div>
     </section>
