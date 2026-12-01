@@ -156,8 +156,16 @@ export function Projects() {
                         ))}
                       </div>
                       <h3
+                        role="button"
+                        tabIndex={0}
                         onClick={() => handleOpenModal(project)}
-                        className="text-2xl md:text-3xl font-bold text-foreground mb-4 cursor-pointer hover:text-[#00D4FF] transition-colors"
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            handleOpenModal(project);
+                          }
+                        }}
+                        className="text-2xl md:text-3xl font-bold text-foreground mb-4 cursor-pointer hover:text-[#00D4FF] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF] rounded"
                       >
                         {project.title}
                       </h3>
@@ -212,8 +220,17 @@ export function Projects() {
 
                   {/* Project Visual */}
                   <div
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`View architecture and details for ${project.title}`}
                     onClick={() => handleOpenModal(project)}
-                    className="cursor-pointer group"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleOpenModal(project);
+                      }
+                    }}
+                    className="cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF] rounded-xl"
                   >
                     {project.id === "skillloom" ? (
                       <div
@@ -345,8 +362,18 @@ export function Projects() {
                     scale={1.03}
                   >
                     <article
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`View details for ${project.title}`}
                       onClick={() => handleOpenModal(project)}
-                      className="h-full p-6 rounded-xl bg-card border border-border hover:border-[#00D4FF] transition-all duration-300 flex flex-col justify-between cursor-pointer group shadow-sm hover:shadow-lg hover:shadow-cyan-500/10"
+                      onKeyDown={(e) => {
+                        if ((e.target as HTMLElement).closest("a, button")) return;
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          handleOpenModal(project);
+                        }
+                      }}
+                      className="h-full p-6 rounded-xl bg-card border border-border hover:border-[#00D4FF] transition-all duration-300 flex flex-col justify-between cursor-pointer group shadow-sm hover:shadow-lg hover:shadow-cyan-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]"
                     >
                       <div className="space-y-4">
                         <div className="flex flex-wrap gap-2">

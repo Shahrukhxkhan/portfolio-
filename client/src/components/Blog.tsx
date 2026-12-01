@@ -91,8 +91,17 @@ export function Blog() {
           {filteredPosts.map((post) => (
             <StaggerItem key={post.id}>
               <div
+                role="button"
+                tabIndex={0}
+                aria-label={`Read article: ${post.title}`}
                 onClick={() => setSelectedPost(post)}
-                className="group relative flex flex-col justify-between h-full p-6 rounded-2xl bg-card border border-border hover:border-cyan-500/50 transition-all duration-300 shadow-sm hover:shadow-[0_8px_30px_rgba(0,212,255,0.12)] cursor-pointer"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedPost(post);
+                  }
+                }}
+                className="group relative flex flex-col justify-between h-full p-6 rounded-2xl bg-card border border-border hover:border-cyan-500/50 transition-all duration-300 shadow-sm hover:shadow-[0_8px_30px_rgba(0,212,255,0.12)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs text-muted-foreground mb-4">
@@ -140,20 +149,26 @@ export function Blog() {
       {/* Reader Modal */}
       <AnimatePresence>
         {selectedPost && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-md"
-            onClick={() => setSelectedPost(null)}
-          >
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div
+              className="fixed inset-0 bg-background/80 backdrop-blur-md"
+              onClick={() => setSelectedPost(null)}
+              aria-hidden="true"
+            />
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="blog-modal-title"
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-2xl bg-card border border-border p-6 sm:p-8 shadow-2xl text-foreground"
+              className="relative z-10 w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-2xl bg-card border border-border p-6 sm:p-8 shadow-2xl text-foreground"
             >
               {/* Close Button */}
               <button
+                autoFocus
                 onClick={() => setSelectedPost(null)}
                 aria-label="Close article modal"
                 className="absolute top-5 right-5 p-2 rounded-full bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
@@ -174,7 +189,7 @@ export function Blog() {
                 </span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground mb-4">
+              <h2 id="blog-modal-title" className="text-2xl sm:text-3xl font-extrabold text-foreground mb-4">
                 {selectedPost.title}
               </h2>
 
