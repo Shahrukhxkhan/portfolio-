@@ -1,5 +1,4 @@
 import SEO from "@/components/SEO";
-import { Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { TechStackBar } from "@/components/TechStackBar";
@@ -12,15 +11,11 @@ import { GithubActivity } from "@/components/GithubActivity";
 import { Blog } from "@/components/Blog";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
-import NeuralNetwork from "@/components/NeuralNetwork";
 
 export default function Home() {
   return (
     <div className="relative min-h-screen bg-background text-foreground transition-colors duration-300">
       <SEO />
-
-      {/* Neural Network particle background */}
-      <NeuralNetwork />
 
       <div className="relative text-foreground overflow-x-clip">
         {/* Navigation */}

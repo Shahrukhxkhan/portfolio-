@@ -1,14 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link as ScrollLink } from "react-scroll";
-import { Menu, X, Sun, Moon } from "lucide-react";
-import { motion } from "framer-motion";
-import { useTheme } from "@/contexts/ThemeContext";
+import { Menu, X } from "lucide-react";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     let rafId: number | null = null;
@@ -51,20 +48,17 @@ export function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      <motion.nav
+      <nav
         aria-label="Main Navigation"
-        className={`transition-all duration-300 ${
+        className={`transition-colors duration-200 ${
           isScrolled
-            ? "bg-card/85 backdrop-blur-md border-b border-border shadow-sm"
+            ? "bg-card/90 backdrop-blur-md border-b border-border"
             : "bg-transparent"
         }`}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5 }}
       >
         {/* Scroll Progress Bar */}
         <div
-          className="absolute top-0 left-0 h-[3px] bg-gradient-to-r from-[#2E75B6] to-[#00D4FF] transition-all duration-100 ease-out z-50"
+          className="absolute top-0 left-0 h-[2px] bg-accent transition-all duration-100 ease-out z-50"
           style={{ width: `${scrollProgress}%` }}
         />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -78,12 +72,9 @@ export function Navbar() {
               aria-label="Muhammad Shahrukh Khan Home"
               className="cursor-pointer"
             >
-              <motion.div
-                className="text-2xl font-bold bg-gradient-to-r from-[#2E75B6] to-[#00D4FF] bg-clip-text text-transparent"
-                whileHover={{ scale: 1.05 }}
-              >
+              <span className="text-xl font-bold font-heading tracking-tight text-foreground hover:text-accent transition-colors">
                 MSK
-              </motion.div>
+              </span>
             </ScrollLink>
 
             {/* Desktop Navigation */}
@@ -100,35 +91,15 @@ export function Navbar() {
                   style={{ fontFamily: 'Open Sans, sans-serif', fontWeight: 500 }}
                 >
                   {link.label}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#2E75B6] to-[#00D4FF] group-hover:w-full transition-all duration-300" />
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-200" />
                 </ScrollLink>
               ))}
-
-              {/* Theme Toggle Button */}
-              {toggleTheme && (
-                <button
-                  onClick={toggleTheme}
-                  className="p-2 rounded-lg bg-card border border-border text-foreground hover:text-[#00D4FF] transition-all duration-300 focus:outline-none flex items-center justify-center transform active:scale-95"
-                  aria-label="Toggle dark and light theme"
-                >
-                  {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-                </button>
-              )}
             </div>
 
             {/* Mobile Actions */}
-            <div className="flex items-center gap-4 md:hidden">
-              {toggleTheme && (
-                <button
-                  onClick={toggleTheme}
-                  className="p-2 rounded-lg bg-card border border-border text-foreground hover:text-[#00D4FF] transition-all duration-300 focus:outline-none flex items-center justify-center"
-                  aria-label="Toggle dark and light theme"
-                >
-                  {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-                </button>
-              )}
+            <div className="flex items-center md:hidden">
               <button
-                className="text-[#00D4FF] hover:text-foreground transition-colors"
+                className="text-foreground hover:text-accent transition-colors"
                 onClick={() => setIsOpen(!isOpen)}
                 aria-label="Toggle navigation menu"
                 aria-expanded={isOpen}
@@ -140,12 +111,7 @@ export function Navbar() {
 
           {/* Mobile Navigation */}
           {isOpen && (
-            <motion.div
-              className="md:hidden bg-card/95 backdrop-blur-md border-t border-border"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-            >
+            <div className="md:hidden bg-card/95 backdrop-blur-md border-t border-border">
               <div className="px-4 py-4 space-y-4">
                 {navLinks.map((link) => (
                   <ScrollLink
@@ -163,10 +129,10 @@ export function Navbar() {
                   </ScrollLink>
                 ))}
               </div>
-            </motion.div>
+            </div>
           )}
         </div>
-      </motion.nav>
+      </nav>
     </header>
   );
 }

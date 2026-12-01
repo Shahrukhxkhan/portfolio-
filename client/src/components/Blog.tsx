@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, Clock, Tag, ArrowRight, X, Sparkles } from "lucide-react";
+import { Clock, ArrowRight, X } from "lucide-react";
 import { BLOG_POSTS, type BlogPost } from "@/data/blogPosts";
-import ScrollReveal, { StaggerContainer, StaggerItem } from "./ScrollReveal";
 
 function renderFormattedText(text: string) {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
@@ -52,23 +51,20 @@ export function Blog() {
       : BLOG_POSTS.filter((post) => post.category === filterCategory);
 
   return (
-    <section id="blog" aria-labelledby="blog-heading" className="relative py-20 overflow-hidden">
+    <section id="blog" aria-labelledby="blog-heading" className="relative py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <ScrollReveal direction="up" delay={0}>
-          <div className="flex flex-col items-center mb-12 text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono mb-3">
-              <Sparkles size={14} />
-              <span>Technical Notes &amp; Engineering Articles</span>
-            </div>
-            <h2 id="blog-heading" className="section-heading">
-              Engineering Insights
-            </h2>
-            <p className="text-muted-foreground max-w-2xl text-sm sm:text-base mt-2">
-              Deep dives into AI systems, full-stack architecture, and building production-grade software.
-            </p>
-          </div>
-        </ScrollReveal>
+        <div className="flex flex-col items-center mb-12 text-center">
+          <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-2">
+            Technical Notes &amp; Engineering Articles
+          </span>
+          <h2 id="blog-heading" className="section-heading">
+            Engineering Insights
+          </h2>
+          <p className="text-muted-foreground max-w-2xl text-sm sm:text-base mt-2">
+            Notes on AI systems, full-stack architecture, and shipping production software.
+          </p>
+        </div>
 
         {/* Category Filters */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
@@ -76,9 +72,9 @@ export function Blog() {
             <button
               key={category}
               onClick={() => setFilterCategory(category)}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 border ${filterCategory === category
-                  ? "bg-[#2E75B6] text-white border-[#00D4FF] shadow-[0_0_15px_rgba(0,212,255,0.3)]"
-                  : "bg-card/60 text-muted-foreground border-border hover:text-foreground hover:border-[#00D4FF]/40"
+              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors duration-200 border ${filterCategory === category
+                  ? "bg-accent text-accent-foreground border-accent font-semibold"
+                  : "bg-card text-muted-foreground border-border hover:text-foreground hover:border-foreground/30"
                 }`}
             >
               {category}
@@ -87,63 +83,62 @@ export function Blog() {
         </div>
 
         {/* Blog Post Cards */}
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredPosts.map((post) => (
-            <StaggerItem key={post.id}>
-              <div
-                role="button"
-                tabIndex={0}
-                aria-label={`Read article: ${post.title}`}
-                onClick={() => setSelectedPost(post)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setSelectedPost(post);
-                  }
-                }}
-                className="group relative flex flex-col justify-between h-full p-6 rounded-2xl bg-card border border-border hover:border-cyan-500/50 transition-all duration-300 shadow-sm hover:shadow-[0_8px_30px_rgba(0,212,255,0.12)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs text-muted-foreground mb-4">
-                    <span className="px-2.5 py-1 rounded-md bg-secondary/20 text-cyan-400 font-mono text-[11px] border border-cyan-500/20">
-                      {post.category}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Clock size={12} />
-                      {post.readTime}
-                    </span>
-                  </div>
-
-                  <h3 className="text-lg font-bold text-foreground group-hover:text-cyan-400 transition-colors duration-200 mb-3 line-clamp-2">
-                    {post.title}
-                  </h3>
-
-                  <p className="text-sm text-muted-foreground mb-6 line-clamp-3 leading-relaxed">
-                    {post.summary}
-                  </p>
+            <div
+              key={post.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`Read article: ${post.title}`}
+              onClick={() => setSelectedPost(post)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedPost(post);
+                }
+              }}
+              className="group relative flex flex-col justify-between h-full p-6 rounded-xl bg-card border border-border hover:border-foreground/30 transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]"
+            >
+              <div>
+                <div className="flex items-center justify-between text-xs text-muted-foreground mb-4">
+                  <span className="px-2.5 py-1 rounded-md bg-muted/60 text-foreground font-mono text-[11px] border border-border">
+                    {post.category}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Clock size={12} />
+                    {post.readTime}
+                  </span>
                 </div>
 
-                <div>
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {post.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[11px] px-2 py-0.5 rounded bg-muted/60 text-muted-foreground font-mono"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
+                <h3 className="text-lg font-bold text-foreground group-hover:text-[#00D4FF] transition-colors duration-200 mb-3 line-clamp-2">
+                  {post.title}
+                </h3>
 
-                  <div className="pt-4 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-cyan-400 group-hover:translate-x-1 transition-transform">
-                    <span>Read Full Note</span>
-                    <ArrowRight size={14} />
-                  </div>
+                <p className="text-sm text-muted-foreground mb-6 line-clamp-3 leading-relaxed">
+                  {post.summary}
+                </p>
+              </div>
+
+              <div>
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {post.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[11px] px-2 py-0.5 rounded bg-muted/60 text-muted-foreground font-mono"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="pt-4 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-foreground group-hover:text-[#00D4FF] transition-colors">
+                  <span>Read Full Note</span>
+                  <ArrowRight size={14} />
                 </div>
               </div>
-            </StaggerItem>
+            </div>
           ))}
-        </StaggerContainer>
+        </div>
       </div>
 
       {/* Reader Modal */}

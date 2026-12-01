@@ -46,12 +46,12 @@
 
 :root {
   /* Portfolio Custom Colors */
-  --primary: #2E75B6;
-  --primary-foreground: #F0F4FF;
-  --accent: #00D4FF;
-  --accent-foreground: #0A0F1E;
-  --secondary: #8892A4;
-  --secondary-foreground: #F0F4FF;
+  --primary: #0284C7;
+  --primary-foreground: #FFFFFF;
+  --accent: #0284C7;
+  --accent-foreground: #FFFFFF;
+  --secondary: #64748B;
+  --secondary-foreground: #FFFFFF;
   
   --sidebar-primary: #2E75B6;
   --sidebar-primary-foreground: #F0F4FF;
@@ -239,7 +239,7 @@
   }
   
   .tech-tag {
-    @apply px-3 py-1 rounded-full text-xs font-mono bg-card border border-border text-[#00D4FF] hover:border-[#00D4FF] hover:shadow-lg hover:shadow-cyan-500/20 transition-all duration-300;
+    @apply px-3 py-1 rounded-md text-xs font-mono bg-card border border-border text-foreground/85 hover:border-foreground/30 transition-colors duration-200;
     font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace !important;
   }
   

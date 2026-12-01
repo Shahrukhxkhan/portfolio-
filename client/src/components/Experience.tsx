@@ -108,10 +108,10 @@ export function Experience() {
         periodLabel="2025 — Present"
       />
 
-      {/* 3) Lead-out Quote */}
+      {/* 3) Lead-out */}
       <div className="flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-4 pb-6 text-center">
-        <p className="text-sm sm:text-base font-body text-muted-foreground max-w-xl italic leading-relaxed">
-          "From first internship to defense-sector AI — building systems that matter."
+        <p className="text-sm font-mono text-muted-foreground">
+          2025 — Present
         </p>
       </div>
     </section>

@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import ReactGA from "react-ga4";
 import ContributionSkyline from "./ui/ContributionSkyline";
 import useGithubContributions from "../lib/useGithubContributions";
-import ScrollReveal from "./ScrollReveal";
 
 const P = ["#0B3A5E", "#1B6BA8", "#27A2E0", "#00D4FF"];
 
@@ -62,34 +61,31 @@ export function GithubActivity() {
       className="relative pt-10 md:pt-12 pb-10 md:pb-12 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Reuse existing scroll-reveal pattern for heading only */}
-        <ScrollReveal direction="up">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-            <div>
-              <div className="text-xs font-mono text-[#00D4FF] uppercase tracking-wider mb-2">
-                Open source activity
-              </div>
-              <h2 id="github-heading" className="section-heading mb-2">
-                GitHub Activity
-              </h2>
-              <p className="text-sm text-muted-foreground max-w-2xl">
-                A year of commits, pull requests and issues from{" "}
-                <span className="font-mono text-foreground">github.com/Shahrukhxkhan</span>
-              </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <div className="text-xs font-mono text-[#00D4FF] uppercase tracking-wider mb-2">
+              Open source activity
             </div>
-            <div>
-              <a
-                href="https://github.com/Shahrukhxkhan"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border text-sm font-medium text-foreground hover:border-[#00D4FF] hover:text-[#00D4FF] transition-colors"
-              >
-                <span>View profile</span>
-                <span>↗</span>
-              </a>
-            </div>
+            <h2 id="github-heading" className="section-heading mb-2">
+              GitHub Activity
+            </h2>
+            <p className="text-sm text-muted-foreground max-w-2xl">
+              A year of commits, pull requests and issues from{" "}
+              <span className="font-mono text-foreground">github.com/Shahrukhxkhan</span>
+            </p>
           </div>
-        </ScrollReveal>
+          <div>
+            <a
+              href="https://github.com/Shahrukhxkhan"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border text-sm font-medium text-foreground hover:border-foreground/30 transition-colors"
+            >
+              <span>View profile</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
 
         {/* Chart inside w-full container, mounted only when data is available and document.fonts.ready has resolved */}
         <div className="w-full">
