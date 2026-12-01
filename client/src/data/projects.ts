@@ -36,7 +36,7 @@ export const projects: Project[] = [
     highlight: "15M+ Potential Users",
     featured: true,
     github: "https://github.com/Shahrukhxkhan/SKILLLOOM-REVIEW-",
-    image: "/images/skillloom.png",
+    image: "/images/skillloom.webp",
     features: [
       "Biometric Worker Authentication using InsightFace facial embeddings",
       "Smart Skill Matching with Cosine Similarity vector scoring",
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     highlight: "Real Client · Production System",
     featured: true,
     github: "https://github.com/Shahrukhxkhan/PMNH-QR",
-    image: "/images/pmnh-dashboard.png",
+    image: "/images/pmnh-dashboard.webp",
     features: [
       "Instant QR Code Exhibit Scanner with low-latency media delivery",
       "WiFi-Gated Session Access & captive portal integration",
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     ],
     featured: true,
     github: "https://github.com/Shahrukhxkhan/Code-Graveyard",
-    image: "/images/code-graveyard.png",
+    image: "/images/code-graveyard.webp",
     features: [
       "Interactive Project Graveyard with post-mortem breakdowns",
       "Snippet Salvage Engine for re-usable open-source utilities",

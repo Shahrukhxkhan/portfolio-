@@ -238,7 +238,7 @@ export function Projects() {
                         style={{ width: "100%", aspectRatio: "16/9" }}
                       >
                         <img
-                          src="/images/skillloom.png"
+                          src="/images/skillloom.webp"
                           alt="SkillLoom AI-Powered Textile Workforce Platform Admin Dashboard interface showing workforce telemetry and active jobs"
                           loading="lazy"
                           decoding="async"
@@ -271,7 +271,7 @@ export function Projects() {
                         style={{ width: "100%", aspectRatio: "16/9" }}
                       >
                         <img
-                          src="/images/pmnh-dashboard.png"
+                          src="/images/pmnh-dashboard.webp"
                           alt="Pakistan Museum of Natural History (PMNH) Admin Dashboard interface showing visitor analytics and QR scan telemetry"
                           loading="lazy"
                           decoding="async"
@@ -304,7 +304,7 @@ export function Projects() {
                         style={{ width: "100%", aspectRatio: "16/9" }}
                       >
                         <img
-                          src="/images/code-graveyard.png"
+                          src="/images/code-graveyard.webp"
                           alt="Code Graveyard - The Developer's Post-Mortem Platform interface showing project statistics"
                           loading="lazy"
                           decoding="async"

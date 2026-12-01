@@ -46,7 +46,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          "three": ["three", "@react-three/fiber", "@react-three/drei", "@react-three/postprocessing"],
+          "three-core": ["three"],
+          "three-react": ["@react-three/fiber", "@react-three/drei", "@react-three/postprocessing"],
           "motion": ["framer-motion"],
           "ui": ["@radix-ui/react-dialog", "@radix-ui/react-dropdown-menu", "@radix-ui/react-popover", "@radix-ui/react-tooltip"],
         },

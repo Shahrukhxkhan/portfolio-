@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 interface PreloaderProps {
   onComplete: () => void;
@@ -7,22 +7,28 @@ interface PreloaderProps {
 
 const Preloader = ({ onComplete }: PreloaderProps) => {
   const [isVisible, setIsVisible] = useState(true);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
+    let completeTimer: ReturnType<typeof setTimeout> | undefined;
     const timer = setTimeout(() => {
       setIsVisible(false);
-      setTimeout(onComplete, 600);
-    }, 1800);
-    return () => clearTimeout(timer);
-  }, [onComplete]);
+      completeTimer = setTimeout(() => onCompleteRef.current(), 350);
+    }, 600);
+    return () => {
+      clearTimeout(timer);
+      if (completeTimer) clearTimeout(completeTimer);
+    };
+  }, []);
 
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.05 }}
-          transition={{ duration: 0.6, ease: 'easeInOut' }}
+          exit={{ opacity: 0, scale: 1.03 }}
+          transition={{ duration: 0.35, ease: 'easeInOut' }}
           style={{
             position: 'fixed',
             inset: 0,
@@ -32,7 +38,7 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
             alignItems: 'center',
             justifyContent: 'center',
             zIndex: 9999,
-            pointerEvents: isVisible ? 'auto' : 'none'
+            pointerEvents: 'none'
           }}
         >
           {/* Animated MSK monogram */}

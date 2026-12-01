@@ -33,10 +33,10 @@ export function Hero() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <TypewriterText 
                     text="< AI/ML & Full-Stack Engineer />" 
-                    delay={0.3}
-                    speed={0.04}
+                    delay={0.1}
+                    speed={0.02}
                   />
-                  <BlinkingCursor delay={1.5} />
+                  <BlinkingCursor delay={0.5} />
                 </div>
               </span>
             </div>
@@ -55,24 +55,24 @@ export function Hero() {
               <div style={{ display: 'block' }}>
                 <TypewriterText 
                   text="Muhammad" 
-                  delay={1.8}
-                  speed={0.06}
+                  delay={0.2}
+                  speed={0.03}
                 />
               </div>
               <div style={{ display: 'block' }}>
                 <TypewriterText 
                   text="Shahrukh Khan" 
-                  delay={2.5}
-                  speed={0.06}
+                  delay={0.45}
+                  speed={0.03}
                 />
-                <BlinkingCursor delay={3.5} />
+                <BlinkingCursor delay={0.85} />
               </div>
             </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 3.8, duration: 0.8, ease: 'easeOut' as const }}
+              transition={{ delay: 0.35, duration: 0.5, ease: 'easeOut' as const }}
               className="text-xl md:text-2xl font-semibold text-[#00D4FF] mb-6"
             >
               AI/ML & Full-Stack Engineer
@@ -82,7 +82,7 @@ export function Hero() {
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 3.8, duration: 0.8, ease: 'easeOut' as const }}
+              transition={{ delay: 0.35, duration: 0.5, ease: 'easeOut' as const }}
               className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed max-w-xl"
             >
               AI/ML and Full-Stack Engineer building intelligent machine learning models, scalable web applications, and real-world software solutions.
@@ -92,7 +92,7 @@ export function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 4.2, duration: 0.8, ease: 'easeOut' as const }}
+              transition={{ delay: 0.5, duration: 0.5, ease: 'easeOut' as const }}
               className="flex flex-col sm:flex-row gap-4 mb-12"
             >
               <ScrollLink
@@ -133,7 +133,7 @@ export function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 4.6, duration: 0.8, ease: 'easeOut' as const }}
+              transition={{ delay: 0.65, duration: 0.5, ease: 'easeOut' as const }}
               className="flex gap-6"
             >
               <a
@@ -165,7 +165,7 @@ export function Hero() {
             style={{ position: 'relative', zIndex: 20 }}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 1.8, duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94] as const }}
+            transition={{ delay: 0.2, duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] as const }}
           >
             <Suspense fallback={<div className="w-full h-full bg-transparent" />}>
               <HeroGeometry />
