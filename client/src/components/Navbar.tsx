@@ -1,14 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link as ScrollLink } from "react-scroll";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { motion } from "framer-motion";
-import { useTheme } from "@/contexts/ThemeContext";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     let rafId: number | null = null;
@@ -103,30 +101,10 @@ export function Navbar() {
                   <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#2E75B6] to-[#00D4FF] group-hover:w-full transition-all duration-300" />
                 </ScrollLink>
               ))}
-
-              {/* Theme Toggle Button */}
-              {toggleTheme && (
-                <button
-                  onClick={toggleTheme}
-                  className="p-2 rounded-lg bg-card border border-border text-foreground hover:text-[#00D4FF] transition-all duration-300 focus:outline-none flex items-center justify-center transform active:scale-95"
-                  aria-label="Toggle dark and light theme"
-                >
-                  {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-                </button>
-              )}
             </div>
 
             {/* Mobile Actions */}
-            <div className="flex items-center gap-4 md:hidden">
-              {toggleTheme && (
-                <button
-                  onClick={toggleTheme}
-                  className="p-2 rounded-lg bg-card border border-border text-foreground hover:text-[#00D4FF] transition-all duration-300 focus:outline-none flex items-center justify-center"
-                  aria-label="Toggle dark and light theme"
-                >
-                  {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-                </button>
-              )}
+            <div className="flex items-center md:hidden">
               <button
                 className="text-[#00D4FF] hover:text-foreground transition-colors"
                 onClick={() => setIsOpen(!isOpen)}

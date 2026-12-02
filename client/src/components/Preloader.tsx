@@ -12,10 +12,11 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
 
   useEffect(() => {
     let completeTimer: ReturnType<typeof setTimeout> | undefined;
+    // 1.2s bar fill + 0.20s hold at 100% = 1.40s before fade-out
     const timer = setTimeout(() => {
       setIsVisible(false);
       completeTimer = setTimeout(() => onCompleteRef.current(), 350);
-    }, 600);
+    }, 1400);
     return () => {
       clearTimeout(timer);
       if (completeTimer) clearTimeout(completeTimer);
@@ -71,7 +72,7 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
             <motion.div
               initial={{ width: '0%' }}
               animate={{ width: '100%' }}
-              transition={{ duration: 1.6, ease: 'easeInOut' }}
+              transition={{ duration: 1.2, ease: 'easeInOut' }}
               style={{
                 height: '100%',
                 backgroundColor: '#00D4FF',
@@ -85,7 +86,7 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.5 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
+            transition={{ delay: 0.15, duration: 0.4 }}
             style={{
               marginTop: '1rem',
               color: '#8892A4',

@@ -39,6 +39,8 @@ export function ThemeProvider({
 
     if (switchable) {
       localStorage.setItem("theme", theme);
+    } else {
+      localStorage.removeItem("theme");
     }
   }, [theme, switchable]);
 
